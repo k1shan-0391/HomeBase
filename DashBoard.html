@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dash Board</title>
+    <link rel="stylesheet" href="CSS\DashBoard.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <span class="clock">
+            <div class="hand hour" id="hour-hand"></div>
+            <div class="hand minute" id="minute-hand"></div>
+            <div class="hand second" id="second-hand"></div>
+        </span>
+        <div id="time" class="time"></div>
+    </aside>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const h = now.getHours();
+            const m = now.getMinutes();
+            const s = now.getSeconds();
+
+            document.getElementById("time").textContent =
+                now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+
+            document.getElementById("hour-hand").style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
+            document.getElementById("minute-hand").style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
+            document.getElementById("second-hand").style.transform = `rotate(${s * 6}deg)`;
+        }
+
+        const clock = document.querySelector(".clock");
+        for (let i = 1; i <= 12; i++) {
+            const num = document.createElement("span");
+            num.className = "number";
+            num.textContent = i;
+            num.style.transform = `rotate(${i * 30}deg) translateY(-51px) rotate(${-i * 30}deg)`;
+            clock.prepend(num);
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
